@@ -8,10 +8,10 @@ export const actions = {
         }
 
         const data = await request.formData();
-        const email = data.get("delete-email")?.toString();
+        const alias = data.get("delete-alias")?.toString();
         const token = data.get("delete-token")?.toString();
-        if (!email || !token) {
-            return fail(400, { message: "Missing email or token", error: true });
+        if (!alias || !token) {
+            return fail(400, { message: "Missing alias or token", error: true });
         }
 
         if (!(await validate_turnstile_form(data, getClientAddress))) {
@@ -19,10 +19,10 @@ export const actions = {
         }
 
         try {
-            await platform.env.ALIAS_MANAGER.delete_address(email, token);
-            return { message: "Successfully deleted your email and alias :)", error: false };
+            await platform.env.ALIAS_MANAGER.delete_address(alias.toLowerCase().trim(), token.toLowerCase().trim());
+            return { message: "Successfully deleted your alias :)", error: false };
         } catch (error) {
-            return fail(401, { message: "Incorrect email or token", error: true });
+            return fail(401, { message: "Incorrect alias or token", error: true });
         }
     },
 };

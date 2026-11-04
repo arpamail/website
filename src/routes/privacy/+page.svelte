@@ -3,10 +3,10 @@
     import { PUBLIC_TURNSTILE_SITE_KEY } from "$env/static/public";
     import { Turnstile } from "svelte-turnstile";
 
-    let email = $state("");
+    let alias = $state("");
     let token = $state("");
     let passed_captcha = $state(false);
-    let submit_enabled = $derived(email.length > 0 && token.length > 0 && passed_captcha);
+    let submit_enabled = $derived(alias.length > 0 && token.length > 0 && passed_captcha);
 
     const { form } = $props();
 </script>
@@ -68,11 +68,11 @@
     <form method="post" class="flex flex-col gap-4 my-4" use:enhance>
         <input
             type="email"
-            id="delete-email"
-            name="delete-email"
-            placeholder="email@example.com"
+            id="delete-alias"
+            name="delete-alias"
+            placeholder="your alias address"
             required
-            bind:value={email}
+            bind:value={alias}
         />
         <input
             type="text"
