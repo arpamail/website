@@ -1,4 +1,4 @@
-import { TURNSTILE_SECRET_KEY } from "$env/static/private";
+import { TURNSTILE_SECRET_KEY } from "$app/env/private";
 
 export const validate_turnstile = async (
     token: string,

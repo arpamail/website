@@ -1,6 +1,6 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
-    import { PUBLIC_TURNSTILE_SITE_KEY } from "$env/static/public";
+    import { PUBLIC_TURNSTILE_SITE_KEY } from "$app/env/public";
     import { Turnstile } from "svelte-turnstile";
 
     let alias = $state("");

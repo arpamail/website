@@ -1,12 +1,9 @@
 import { fail } from "@sveltejs/kit";
-import { validate_turnstile_form } from "$lib/turnstile";
+import { env } from "cloudflare:workers";
+import { validate_turnstile_form } from "#lib/turnstile.ts";
 
 export const actions = {
-    default: async ({ request, platform, getClientAddress }) => {
-        if (!platform) {
-            return fail(500, { message: "Something went wrong but it's not your fault :(", error: true });
-        }
-
+    default: async ({ request, getClientAddress }) => {
         const data = await request.formData();
         const email = data.get("create-email")?.toString();
         const consent = data.get("consent");
@@ -22,7 +19,7 @@ export const actions = {
         }
 
         try {
-            await platform.env.ALIAS_MANAGER.create_alias({ real_address: email });
+            await env.ALIAS_MANAGER.create_alias({ real_address: email });
             return { message: "Check your inbox for your new alias and verification link :)", error: false };
         } catch (error) {
             console.log({
