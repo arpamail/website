@@ -14,7 +14,7 @@
         "cf-typegen": "wrangler types ./src/worker-configuration.d.ts -c wrangler.toml -c ../relay/wrangler.toml"
     },
     "devDependencies": {
-        "@sveltejs/adapter-cloudflare": "^9.0.1",
+        "@sveltejs/adapter-cloudflare": "^10.1.0",
         "@sveltejs/kit": "^3.5.0",
         "@sveltejs/vite-plugin-svelte": "^7.3.3",
         "@tailwindcss/forms": "^0.5.11",
